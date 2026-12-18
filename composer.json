@@ -20,7 +20,8 @@
     ],
     "require": {
         "php": ">8.0",
-        "xhr-consulting/phpws": "^1.0",
+        "xhr-consulting/phpws": "^2.0",
+        "psr/log": "^1.0 || ^2.0 || ^3.0",
         "evenement/evenement": "~3.0",
         "guzzlehttp/guzzle": "~7.0",
         "react/event-loop": "^1.0",

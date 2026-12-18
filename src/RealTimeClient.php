@@ -4,6 +4,9 @@ namespace Slack;
 use Devristo\Phpws\Client\WebSocket;
 use Devristo\Phpws\Messaging\WebSocketMessageInterface;
 use Evenement\EventEmitterTrait;
+use Psr\Log\LoggerAwareInterface;
+use Psr\Log\LoggerAwareTrait;
+use Psr\Log\NullLogger;
 use React\Promise;
 use React\Promise\Timer;
 use React\EventLoop\LoopInterface;
@@ -12,9 +15,10 @@ use Slack\Message\Message;
 /**
  * A client for the Slack real-time messaging API.
  */
-class RealTimeClient extends ApiClient
+class RealTimeClient extends ApiClient implements LoggerAwareInterface
 {
     use EventEmitterTrait;
+    use LoggerAwareTrait;
 
     /**
      * @var WebSocket A websocket connection to the Slack API.
@@ -68,19 +72,13 @@ class RealTimeClient extends ApiClient
     protected $bots = [];
 
     /**
-     * @var \Zend\Log\Logger Logger for this client
-     */
-    protected $logger = null;
-
-    /**
      * {@inheritDoc}
      */
-    public function __construct(LoopInterface $loop, GuzzleHttp\ClientInterface $httpClient = null)
+    public function __construct(LoopInterface $loop, ?GuzzleHttp\ClientInterface $httpClient = null)
     {
         parent::__construct($loop, $httpClient);
 
-        $this->logger = new \Zend\Log\Logger();
-        $this->logger->addWriter(new \Zend\Log\Writer\Stream('php://stderr'));
+        $this->logger = new NullLogger();
     }
 
     /**

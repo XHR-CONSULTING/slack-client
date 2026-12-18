@@ -39,7 +39,7 @@ class ApiClient
      * @param GuzzleHttp\ClientInterface $httpClient A Guzzle client instance to
      *                                               send requests with.
      */
-    public function __construct(LoopInterface $loop, GuzzleHttp\ClientInterface $httpClient = null)
+    public function __construct(LoopInterface $loop, ?GuzzleHttp\ClientInterface $httpClient = null)
     {
         $this->loop = $loop;
         $this->httpClient = $httpClient ?: new GuzzleHttp\Client();

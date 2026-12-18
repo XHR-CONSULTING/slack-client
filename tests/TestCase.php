@@ -115,7 +115,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
      * @param array|null $headers
      * @param mixed      $body
      */
-    final public function mockResponse($statusCode, array $headers = null, $body = null)
+    final public function mockResponse($statusCode, ?array $headers = null, $body = null)
     {
         // automatic conversion to JSON
         if (is_array($body)) {

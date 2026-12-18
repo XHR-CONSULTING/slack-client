@@ -21,7 +21,7 @@ class User extends SlackUser
      * @param ApiClient|null $client
      * @param array $data
      */
-    public function __construct(ApiClient $client = null, array $data = [])
+    public function __construct(?ApiClient $client = null, array $data = [])
     {
         $this->client = $client;
         $this->data = $data;
